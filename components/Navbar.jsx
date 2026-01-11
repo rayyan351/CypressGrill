@@ -113,7 +113,7 @@ export default function Navbar() {
       <nav className="main-navbar">
         <div className="nav-inner">
           {/* LOGO NOW CLICKABLE */}
-          <Link href="/" className="logo">
+          <Link href="/" className="logo" onClick={closeMenu}>
             <img src="/images/logo.png" alt="Restaurant Logo" />
           </Link>
 
