@@ -1,0 +1,478 @@
+:root {
+  --bg-white: #ffffff;
+  --bg-light-cyan: #eaf6f7;
+  --bg-cyan: #d5f1f3;
+  --bg-dark-cyan: #2b7c85;
+  --text-dark: #0f172a;
+  --text-muted: #64748b;
+  --accent: #2b7c85;
+}
+
+/* TOP BAR */
+.top-navbar {
+  background: linear-gradient(to right, #169D8B, #169D8B);
+  border-bottom: 1px solid #d9eff2;
+  font-size: 14px;
+  letter-spacing: 0.3px;
+}
+
+/* Force top navbar to span full width even with .container */
+.top-navbar.container {
+  max-width: 100%;
+  width: 100%;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.top-navbar .inner {
+  max-width: 1200px;
+  margin: auto;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--bg-white);
+  font-weight: 600;
+}
+
+.top-navbar a {
+  margin-left: 22px;
+  color: var(--text-dark);
+  text-decoration: none;
+  font-weight: 600;
+  background-color: #91D1CF;
+  padding: 10px 10px 10px 10px;
+  transition: 0.25s ease;
+}
+
+.top-navbar a:hover {
+  color: var(--bg-white);
+  background: linear-gradient(to right, #169D8B, #169D8B);
+}
+
+/* MAIN NAV */
+.main-navbar {
+  background: linear-gradient(to bottom, #f4fbfc, #e9f6f7);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid #e6f2f3;
+  opacity: 0.9;
+  position: relative;
+  z-index: 1000;
+  height:70px;
+}
+
+.main-navbar .nav-inner {
+  max-width: 1200px;
+  margin: auto;
+  height: 100%;
+  padding: 0px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Logo */
+.logo {
+  position: relative;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  border:2px black ;
+}
+
+.logo img {
+  height: 100px;
+  width: auto;
+  position: absolute;
+  top: 0;                 /* anchor to top of navbar */
+  transform: translateY(0);
+  left: 0;
+  cursor: pointer;
+  border:2px black ;
+}
+
+
+/* Menu */
+.menu {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+}
+
+.menu a {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  color: var(--text-dark);
+  text-decoration: none;
+  position: relative;
+  padding: 6px 0;
+}
+
+/* Modern underline hover */
+.menu a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 0%;
+  height: 2px;
+  background: var(--accent);
+  transition: 0.25s ease;
+}
+
+.menu a:hover::after {
+  width: 100%;
+}
+
+.menu a:hover {
+  color: var(--accent);
+}
+
+/* DROPDOWNS */
+.dropdown {
+  position: relative;
+}
+
+.dropdown-content {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: white;
+  border-radius: 12px;
+  min-width: 260px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.12);
+  border: 1px solid #e5f3f5;
+  padding: 10px 0;
+  z-index: 2000;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition: all 0.25s ease;
+  pointer-events: none;
+}
+
+
+/* THIS is the magic */
+.dropdown:hover .dropdown-content,
+.dropdown-content:hover {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+
+.dropdown-content a {
+  display: block;
+  padding: 12px 22px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-dark);
+  transition: 0.15s ease;
+}
+
+.dropdown-content a:hover {
+  background: var(--bg-light-cyan);
+  color: var(--accent);
+}
+
+
+/* Gift Card Dropdown (Top Bar) */
+.gift-dropdown {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 16px; /* hover-safe zone */
+}
+
+.gift-dropdown > a {
+  cursor: pointer;
+}
+
+/* Dropdown panel */
+.gift-dropdown .dropdown-content {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 220px;
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+  border: 1px solid #d5f1f3;
+  z-index: 3000;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease;
+}
+
+/* SHOW */
+.gift-dropdown:hover .dropdown-content {
+  opacity: 1;
+  visibility: visible;
+}
+
+.gift-dropdown .dropdown-content a {
+  background: white !important;
+  color: #0f172a !important;
+  display: block;
+  padding: 12px 22px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.gift-dropdown .dropdown-content a:hover {
+  background: #eaf6f7 !important;
+  color: #169D8B !important;
+}
+
+/* Plain address link (override button styles) */
+.top-navbar .top-address {
+  background: none;
+  padding: 0;
+  margin: 0;
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* Subtle hover */
+.top-navbar .top-address:hover {
+  background: none;
+  color: rgb(241, 241, 241);
+  text-decoration: underline;
+}
+
+
+/* HAMBURGER */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+  cursor: pointer;
+  z-index: 4000;
+}
+
+.hamburger span {
+  width: 26px;
+  height: 3px;
+  background: #0f172a;
+  border-radius: 3px;
+}
+
+/* MOBILE MODE */
+@media (max-width: 900px) {
+
+  /* keep logo left, hamburger right */
+  .nav-inner {
+    justify-content: space-between;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+
+  /* hide desktop menu */
+  .menu {
+    position: fixed;
+    top: 70px;
+    right: -320px;
+    width: 300px;
+    height: calc(100vh - 70px);
+    background: white;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 30px;
+    gap: 20px;
+    box-shadow: -10px 0 40px rgba(0,0,0,0.15);
+    transition: right 0.35s ease;
+    z-index: 3000;
+    box-sizing: border-box;
+    overflow-x: hidden;
+  }
+
+  /* slide in */
+  .menu.menu-open {
+    right: 0;
+  }
+
+  /* dropdowns become vertical */
+  .dropdown-content {
+    position: static;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    box-shadow: none;
+    border: none;
+    padding-left: 10px;
+  }
+
+  /* top bar hidden on mobile */
+  .top-navbar {
+    display: none;
+  }
+
+  /* logo size for mobile */
+  .logo img {
+    height: 70px;
+    position: relative;
+  }
+}
+
+/* MOBILE MENU SEPARATORS & STRUCTURE */
+@media (max-width: 900px) {
+
+  /* top-level links */
+  .menu > a,
+  .menu > .dropdown > a {
+    width: 100%;
+    padding: 12px 0;
+    font-size: 16px;
+    font-weight: 700;
+    border-bottom: 1px solid #e5f3f5; /* separator */
+  }
+
+  /* dropdown wrapper spacing */
+  .menu > .dropdown {
+    width: 100%;
+  }
+
+  /* submenu container */
+  .menu .dropdown-content {
+    margin-top: 8px;
+    padding-left: 14px;
+  }
+
+  /* submenu links */
+  .menu .dropdown-content a {
+    font-size: 14px;
+    font-weight: 500;
+    padding: 8px 0;
+    color: #475569;
+    border-bottom: 1px dashed #eef6f7;
+  }
+
+  /* last submenu item no border */
+  .menu .dropdown-content a:last-child {
+    border-bottom: none;
+  }
+}
+
+
+
+/* FACEBOOK ICON */
+.nav-facebook {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #eaf6f7;
+  border: 1px solid #cfeff2;
+  transition: 0.25s ease;
+}
+
+.nav-facebook svg {
+  width: 16px;
+  height: 16px;
+  fill: #2b7c85;
+  transition: 0.25s ease;
+}
+
+.nav-facebook:hover {
+  background: #2b7c85;
+  border-color: #2b7c85;
+}
+
+.nav-facebook:hover svg {
+  fill: white;
+}
+
+
+@media (max-width: 900px) {
+
+  .nav-facebook {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    justify-content: flex-start;
+    padding: 12px 14px;
+    gap: 12px;
+    box-sizing: border-box;
+  }
+
+  .nav-facebook::after {
+    content: "Facebook";
+    font-size: 15px;
+    font-weight: 600;
+    color: #2b7c85;
+    white-space: nowrap;
+  }
+
+  .nav-facebook svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .menu a,
+  .menu .dropdown-content a {
+    word-wrap: break-word;
+    max-width: 100%;
+  }
+}
+
+.top-address {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+}
+
+.nav-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-icon svg {
+  width: 16px;
+  height: 20px;
+  color: white;
+  flex-shrink: 0;
+}
+
+/* MOBILE TOP BAR CONTENT INSIDE HAMBURGER */
+/* MOBILE-ONLY TOP INFO INSIDE HAMBURGER */
+.mobile-top-info {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .mobile-top-info {
+    display: flex;
+    width: 100%;
+    padding-bottom: 16px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid #e5f3f5;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .mobile-top-info a {
+    text-decoration: none;
+    font-weight: 700;
+    color: #0f172a;
+    font-size: 15px;
+  }
+}
+
+
+/* Make logo clickable */
+.logo {
+  cursor: pointer;
+}
+

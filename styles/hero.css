@@ -1,0 +1,149 @@
+.hero {
+  max-width: 1200px;
+  margin: 80px auto;
+  padding: 0 16px;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 60px;
+  align-items: center;
+}
+
+/* LEFT TEXT BOX */
+.hero-box {
+  background: #fff9e9;
+  border-radius: 20px;
+  padding: 48px;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.12);
+  border: 1px solid #e5f3f5;
+  backdrop-filter: blur(10px);
+  opacity: 0.9;
+}
+
+.hero-box h1 {
+  font-size: 40px;
+  font-weight: 600;
+  color: #0f172a;
+  margin-bottom: 16px;
+}
+
+.hero-box h2 {
+  font-size: 22px;
+  color: #2b7c85;
+  margin-bottom: 20px;
+  font-weight: 500;
+}
+
+.hero-box p {
+  font-size: 15.5px;
+  line-height: 1.8;
+  color: #334155;
+  margin-bottom: 18px;
+}
+
+/* Prices */
+.price {
+  font-weight: 600;
+  color: #0f172a;
+}
+
+/* RIGHT IMAGE */
+.hero-image img {
+  width: 100%;
+  border-radius: 20px;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.25);
+  object-fit: cover;
+}
+
+/* Prevent hero from causing horizontal scroll */
+.hero {
+  width: 100%;
+  max-width: 1200px;
+  box-sizing: border-box;
+}
+
+/* -------------------------------
+   Tablet (iPads, small laptops)
+--------------------------------*/
+@media (max-width: 1024px) {
+  .hero {
+    gap: 40px;
+  }
+
+  .hero-box {
+    padding: 36px;
+  }
+
+  .hero-box h1 {
+    font-size: 34px;
+  }
+
+  .hero-box h2 {
+    font-size: 20px;
+  }
+}
+
+/* -------------------------------
+   Mobile landscape & large phones
+--------------------------------*/
+@media (max-width: 768px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    margin: 40px auto;
+  }
+
+  .hero-image img {
+    max-height: 400px;
+    object-fit: cover;
+  }
+
+  .hero-box {
+    padding: 32px;
+  }
+
+  .hero-box h1 {
+    font-size: 30px;
+  }
+
+  .hero-box h2 {
+    font-size: 18px;
+  }
+
+  .hero-box p {
+    font-size: 15px;
+  }
+}
+
+/* -------------------------------
+   Small phones
+--------------------------------*/
+@media (max-width: 480px) {
+  .hero {
+    margin: 30px auto;
+    padding: 0 12px;
+  }
+
+  .hero-box {
+    padding: 24px;
+    border-radius: 16px;
+  }
+
+  .hero-box h1 {
+    font-size: 26px;
+    line-height: 1.2;
+  }
+
+  .hero-box h2 {
+    font-size: 16px;
+  }
+
+  .hero-box p {
+    font-size: 14.5px;
+    line-height: 1.6;
+  }
+
+  .hero-image img {
+    border-radius: 16px;
+    max-height: 300px;
+  }
+}

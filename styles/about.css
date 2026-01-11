@@ -1,0 +1,174 @@
+.about-hero {
+  max-width: 1200px;
+  margin: 120px auto 160px;
+  padding: 70px;
+  background: #fff9e9;
+  backdrop-filter: blur(14px);
+  border-radius: 26px;
+  box-shadow: 0 50px 120px rgba(0,0,0,0.2);
+  border: 1px solid #d8f0f3;
+  opacity:0.9;
+}
+
+/* Main layout */
+.about-main {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 60px;
+  align-items: center;
+  margin-bottom: 80px;
+}
+
+.about-text h1 {
+  font-size: 44px;
+  color: #0f172a;
+  margin-bottom: 20px;
+}
+
+.about-text p {
+  font-size: 17px;
+  line-height: 1.9;
+  color: #334155;
+  margin-bottom: 18px;
+}
+
+/* Image */
+.about-image img {
+  width: 100%;
+  height: 520px;
+  object-fit: cover;
+  border-radius: 20px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.25);
+}
+
+/* Highlights */
+.about-highlights {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+}
+
+.highlight {
+  background: #fff9e9;
+  padding: 36px;
+  border-radius: 18px;
+}
+
+.highlight h3 {
+  font-size: 22px;
+  color: #2b7c85;
+  margin-bottom: 12px;
+}
+
+.highlight p {
+  font-size: 15px;
+  line-height: 1.8;
+  color: #475569;
+}
+
+/* Prevent overflow */
+.about-hero {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* -----------------------
+   Tablet
+------------------------*/
+@media (max-width: 1024px) {
+  .about-hero {
+    margin: 80px auto 120px;
+    padding: 50px;
+  }
+
+  .about-main {
+    gap: 40px;
+  }
+
+  .about-text h1 {
+    font-size: 36px;
+  }
+
+  .about-image img {
+    height: 420px;
+  }
+
+  .about-highlights {
+    gap: 30px;
+  }
+}
+
+/* -----------------------
+   Mobile landscape & tablets
+------------------------*/
+@media (max-width: 768px) {
+  .about-hero {
+    margin: 60px auto;
+    padding: 40px;
+  }
+
+  .about-main {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .about-image img {
+    height: 360px;
+  }
+
+  .about-text h1 {
+    font-size: 32px;
+  }
+
+  .about-text p {
+    font-size: 16px;
+  }
+
+  .about-highlights {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+}
+
+/* -----------------------
+   Small phones
+------------------------*/
+@media (max-width: 480px) {
+  .about-hero {
+    margin: 40px auto;
+    padding: 24px;
+    border-radius: 18px;
+  }
+
+  .about-text h1 {
+    font-size: 26px;
+  }
+
+  .about-text p {
+    font-size: 14.5px;
+    line-height: 1.7;
+  }
+
+  .about-image img {
+    height: 260px;
+    border-radius: 14px;
+  }
+
+  .about-highlights {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .highlight {
+    padding: 22px;
+    border-radius: 14px;
+  }
+
+  .highlight h3 {
+    font-size: 18px;
+  }
+
+  .highlight p {
+    font-size: 14px;
+  }
+}
